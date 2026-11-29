@@ -1,0 +1,12 @@
+captures/
+evidence/
+logs/
+reports/
+.env
+.env.*
+*.pcap
+*.pcapng
+*.pem
+*.key
+__pycache__/
+.venv/
