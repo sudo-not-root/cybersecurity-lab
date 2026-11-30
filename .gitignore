@@ -10,3 +10,5 @@ reports/
 *.key
 __pycache__/
 .venv/
+
+cases/

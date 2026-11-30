@@ -1,0 +1,16 @@
+[Unit]
+Description=Snort 3 Network Intrusion Detection System
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/bin/snort -T -c /usr/local/etc/snort/snort.lua -l /var/log/snort
+ExecStart=/usr/local/bin/snort -c /usr/local/etc/snort/snort.lua -i ens33 --daq pcap -l /var/log/snort
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
